@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ui-overrides.css">
 </head>
 <body>
   <main id="game-shell">
@@ -20,11 +21,13 @@
       <button class="sound-toggle" id="sound-toggle" aria-label="Toggle soundtrack">♫ <span>SOUND ON</span></button>
     </header>
     <section class="left-hud">
-      <div class="health-panel"><div class="health-head"><span>VITALS</span><b id="health-value">100</b></div><div class="health-track"><i id="health-fill"></i></div></div>
-      <div class="wanted"><span class="wanted-label">WANTED</span><div class="stars" id="stars">☆ ☆ ☆ ☆ ☆</div></div>
+      <div class="minimap"><canvas id="minimap" width="132" height="132"></canvas><div class="turf-ring"></div></div>
+      <div class="health-panel"><div class="health-head"><span>HEALTH</span><b id="health-value">100</b></div><div class="health-track"><i id="health-fill"></i></div><div class="armor-head"><span>ARMOR</span><b id="armor-value">50</b></div><div class="armor-track"><i id="armor-fill"></i></div></div>
     </section>
     <section class="right-hud">
+      <div class="cash-row"><span>CASH</span><b id="cash-value">$000250</b><button id="pause-btn" aria-label="Pause game">Ⅱ</button></div>
       <div class="respect-card"><span class="small-label">RESPECT</span><div class="respect-number"><b id="respect-value">00</b><span>/100</span></div><div class="respect-track"><i id="respect-fill"></i></div><small id="respect-caption">MAKE SOME NOISE</small></div>
+      <div class="wanted"><span class="wanted-label">WANTED</span><div class="stars" id="stars">☆ ☆ ☆ ☆ ☆</div></div>
       <div class="combo" id="combo"><span>CHAOS COMBO</span><b id="combo-value">2×</b></div>
     </section>
     <div class="objective" id="objective"><span class="objective-icon">✦</span><span id="objective-text">Clear the red gang off the block</span></div>
@@ -47,6 +50,7 @@
         <div class="steer-group"><button id="steer-left">◀</button><button id="steer-right">▶</button></div>
         <div class="pedal-group"><button id="brake-btn"><b>◀</b><small>BRAKE</small></button><button id="gas-btn"><b>▲</b><small>GAS</small></button></div>
         <button id="drive-shoot" class="action-btn shoot-btn"><span>✦</span><small>DRIVE-BY</small></button>
+        <button id="drive-exit" class="action-btn exit-btn"><span>↙</span><small>EXIT</small></button>
       </div>
     </div>
     <div class="start-screen" id="start-screen">
@@ -55,13 +59,15 @@
         <h1>THIS BLOCK<br><em>IS OURS.</em></h1>
         <p>Roll up. Make noise. Own the night.</p>
         <div class="start-rule"></div>
+        <div class="loadout"><button class="loadout-toggle" id="outfit-toggle"><small>OUTFIT</small><b id="outfit-label">PURPLE</b></button><button class="loadout-toggle" id="weapon-toggle"><small>STARTING GUN</small><b id="weapon-label">SMG</b></button></div>
         <div class="start-stats"><span><b>01</b> BLOCK TO OWN</span><span><b>∞</b> WAYS TO CAUSE CHAOS</span></div>
-        <button id="start-btn" class="start-btn">DROP IN <span>→</span></button>
+        <button id="start-btn" class="start-btn">PLAY <span>→</span></button>
         <div class="start-foot">WASD / STICK TO MOVE &nbsp; • &nbsp; CLICK / SHOOT TO LOCK ON</div>
       </div>
       <div class="corner-note">A NEIGHBORHOOD<br>ON THE EDGE</div>
     </div>
-    <div class="capture-banner" id="capture-banner"><small>TURF SECURED</small><b>THE BLOCK IS OURS.</b><span>THE STREETLIGHTS KNOW WHO RUNS THIS TOWN.</span><button id="play-again">RUN IT BACK ↻</button></div>
+    <div class="summary-screen" id="pause-screen"><div class="summary-card"><small>GAME PAUSED</small><h2>WESTSIDE<br><em>ON HOLD.</em></h2><button id="resume-btn">RESUME</button><button class="summary-replay" id="pause-replay">RESTART</button></div></div>
+    <div class="capture-banner" id="capture-banner"><small id="summary-kicker">TURF SECURED</small><b id="summary-title">THE BLOCK IS OURS.</b><span id="summary-copy">THE STREETLIGHTS KNOW WHO RUNS THIS TOWN.</span><button id="play-again">RUN IT BACK ↻</button></div>
   </main>
   <script type="module" src="game.js"></script>
 </body>
